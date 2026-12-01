@@ -1,3 +1,6 @@
+import time
+
+
 def loyal_customers(buyers, min_orders):
     normalized = [b.strip().upper() for b in buyers]
     result = []
@@ -31,26 +34,19 @@ def loyal_customers_fast(buyers, min_orders):
 
 
 if __name__ == "__main__":
-    buyers = ["KH03", "KH01", "kh03 ", "KH02", " kh01", "KH03"]
-
-    print("Danh sách đơn:", buyers)
-    print("Cách 1:", loyal_customers(buyers, 2))
-    print("Cách 2:", loyal_customers_fast(buyers, 2))
-
     tests = [
         (["KH01", "KH01"], 2),
         (["KH03", "kh03 "], 2),
         (["KH01", " kh01"], 2),
         (["KH09", "KH09", "KH02", "KH02"], 1),
-        (["KH01", "KH01", "KH02"], 1),
-        (["KH01", "KH01", "KH02", "KH02"], 2)
+        (["KH01", "KH01", "KH02"], 1)
     ]
 
-    for i, (test_buyers, minimum) in enumerate(tests, 1):
+    for i, (buyers, minimum) in enumerate(tests, 1):
         print("Test", i)
-        print("Dữ liệu:", test_buyers)
-        print("Hàm 1:", loyal_customers(test_buyers, minimum))
-        print("Hàm 2:", loyal_customers_fast(test_buyers, minimum))
+        print("Dữ liệu:", buyers)
+        print("Hàm 1:", loyal_customers(buyers, minimum))
+        print("Hàm 2:", loyal_customers_fast(buyers, minimum))
         print()
 
     large_buyers = []
@@ -59,12 +55,16 @@ if __name__ == "__main__":
         large_buyers.append(code)
         large_buyers.append(code)
 
-    import time
+    print("Test 6 - 50.000 đơn, 25.000 khách")
 
     start = time.perf_counter()
-    fast_result = loyal_customers_fast(large_buyers, 2)
-    fast_time = time.perf_counter() - start
+    result = loyal_customers(large_buyers, 2)
+    slow_time = time.perf_counter() - start
+    print("Hàm count:", len(result), "khách,", round(slow_time, 6), "giây")
 
-    print("Số đơn lớn:", len(large_buyers))
-    print("Số khách thân thiết:", len(fast_result))
-    print("Thời gian hàm nhanh:", round(fast_time, 6), "giây")
+    start = time.perf_counter()
+    result_fast = loyal_customers_fast(large_buyers, 2)
+    fast_time = time.perf_counter() - start
+    print("Hàm nhanh:", len(result_fast), "khách,", round(fast_time, 6), "giây")
+
+    print("5 mã đầu tiên:", result_fast[:5])
